@@ -1,0 +1,46 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Register — JWT Auth</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  <style>
+    /* small inline enhancement to ensure fonts are friendly if static not loaded */
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial}
+  </style>
+</head>
+<body class="auth-page">
+  <main class="card">
+    <h1 class="brand">Create account</h1>
+    <p class="muted">Start your secure session with JWT-powered authentication.</p>
+
+
+    <form method="POST" class="form">
+      {% csrf_token %}
+      <label class="label">Username</label>
+      <input name="username" class="input" type="text" required /> 
+      <label>Email</label>
+      <input type="email" name="email" class="input" required>
+      <label class="label">Password</label>
+      <input name="password" class="input" type="password" required />
+
+
+      <button class="btn" type="submit">Create account</button>
+
+
+      {% if error %}
+      <div class="result error">{{ error }}</div>
+      {% endif %}
+
+
+      {% if success %}
+      <div class="result success">{{ success }}</div>
+      {% endif %}
+    </form>
+    <p class="foot">Already have an account? <a href="../login/">Sign in</a></p>
+  </main>
+  </script>
+</body>
+</html>

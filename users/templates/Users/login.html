@@ -1,0 +1,49 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sign in — JWT Auth</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="card">
+    <h1 class="brand">Welcome back</h1>
+    <p class="muted">Sign in to continue to your secure area.</p>
+
+
+    <form method="POST" class="form">
+      {% csrf_token %}
+      <label class="label">Username</label>
+      <input name="username" class="input" type="text" required />
+
+
+      <label class="label">Password</label>
+      <input name="password" class="input" type="password" required />
+
+
+      <button class="btn" type="submit">Sign in</button>
+
+
+      {% if error %}
+      <div class="result error">{{ error }}</div>
+      {% endif %}
+
+
+      {% if success %}
+      <div class="result success">
+        {{ success }}
+        {% if token %}
+        <br/>
+        <small>Your access token: <code>{{ token }}</code></small>
+        {% endif %}
+      </div>
+      {% endif %}
+    </form>
+
+
+  <p class="foot">Don't have an account? <a href="{% url 'register' %}">Create one</a></p>
+  </main>
+</body>
+</html>

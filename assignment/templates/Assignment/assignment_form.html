@@ -1,0 +1,43 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>{{ action }} assignment</title>
+  <link rel="stylesheet" href="{% static '/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="card">
+    <h1 class="brand">{{ action }} assignment</h1>
+
+
+    <form method="POST">
+      {% csrf_token %}
+      {{ form.non_field_errors }}
+      <label class="label">Title</label>
+      {{ form.title }}<br>
+
+
+      <label class="label">Course</label>
+      {{ form.course }}<br>
+
+
+      <label class="label">Deadline</label>
+      {{ form.deadline }}<br>
+
+
+      <label class="label">Status</label>
+      {{ form.status }}<br>
+
+
+      <label class="label">Description</label>
+      {{ form.description }}<br>
+
+
+      <button class="btn" type="submit">{{ action }}</button>
+      <a href="../" class="btn-link">Cancel</a>
+    </form>
+  </main>
+</body> y
+</html>

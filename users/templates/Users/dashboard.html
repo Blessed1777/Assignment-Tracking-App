@@ -1,0 +1,40 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard — JWT Auth</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+
+            <div class="assignments-card">
+                <h2>Upcoming assignments</h2>
+                {% if assignments and assignments|length > 0 %}
+                <ul>
+                    {% for a in assignments %}
+                    <li>
+                        <strong>{{ a.title }}</strong>
+                        {% if a.course %} — <em>{{ a.course }}</em>{% endif %}
+                        <div class="muted">Due: {{ a.deadline|date:"M j, Y, g:i a" }}</div>
+                    </li>
+                    {% endfor %}
+                </ul>
+                <p><a href="../assignments/">See all assignments</a> · <a href="../assignments/add/">Add assignment</a> · <a href="../calendar/">Calendar</a></p>
+                {% else %}
+                <p class="muted">No upcoming assignments. <a href="../assignments/add/">Add one</a></p>
+                {% endif %}
+            </div>
+        </section>
+
+
+        <footer class="dashboard-footer">
+            <form method="POST" action="{% url 'logout' %}" class="form">
+                {% csrf_token %}
+                <button class="btn btn-logout" type="submit">Sign Out</button>
+            </form>
+        </footer>
+    </main>
+</body>
+</html>

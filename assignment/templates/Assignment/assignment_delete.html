@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Confirm delete</title>
+  <link rel="stylesheet" href="{% static '/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="card">
+    <h1 class="brand">Delete assignment</h1>
+    <p>Are you sure you want to delete <strong>{{ assignment.title }}</strong>?</p>
+
+
+    <form method="POST">
+      {% csrf_token %}
+      <button class="btn btn-danger" type="submit">Yes, delete</button>
+      <a href="../" class="btn-link">Cancel</a>
+    </form>
+  </main>
+</body>
+</html>

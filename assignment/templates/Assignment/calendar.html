@@ -1,0 +1,91 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Calendar | Assignments</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}" />
+
+    <style>
+      .calendar-list {
+        list-style: none;
+        padding: 0;
+      }
+      .calendar-item {
+        padding: 0.75rem;
+        border-bottom: 1px solid #e0e0e0;
+      }
+      .calendar-item h3 {
+        margin-bottom: 0.4rem;
+        color: #333;
+      }
+      .calendar-item p {
+        margin: 0.25rem 0;
+      }
+      .muted {
+        color: #777;
+        font-size: 0.9rem;
+      }
+      .card {
+        max-width: 600px;
+        margin: 2rem auto;
+        padding: 1.5rem;
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+      }
+      .brand {
+        margin-bottom: 0.5rem;
+        color: #0055aa;
+      }
+      body.auth-page {
+        background: #f5f7fa;
+        font-family: Arial, sans-serif;
+        line-height: 1.6;
+      }
+      a {
+        color: #0055aa;
+        text-decoration: none;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+
+  <body class="auth-page">
+    <main class="card">
+      <h1 class="brand">Calendar</h1>
+      <p class="muted">Assignments grouped by date</p>
+
+      <div id="calendar-root">
+        <!-- JavaScript will render grouped events here -->
+      </div>
+
+      <p><a href="../assignments/">← Back to assignments</a></p>
+    </main>
+
+    <!-- Safely expose JSON data to JavaScript -->
+    {{ events|json_script:"events-data" }}
+
+    <script>
+      // Retrieve JSON data embedded by Django's json_script
+      const events = JSON.parse(document.getElementById("events-data").textContent);
+
+      // Group assignments by ISO date (YYYY-MM-DD)
+      const grouped = {};
+      // events.forEach(e) => {
+      //   const d = new Date(e.deadline);
+      //   const iso = d.toISOString().slice(0, 10);
+      //   if (!grouped[iso]) grouped[iso] = [];
+
+      //   grouped[iso].push(e)
+      // }
+
+      
+    </script>
+  </body>
+</html>

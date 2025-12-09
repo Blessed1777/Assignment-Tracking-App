@@ -1,0 +1,48 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Your assignments</title>
+  <link rel="stylesheet" href="{% static '/css/style.css' %}">
+</head>
+<body class="auth-page">
+  <main class="card">
+    <h1 class="brand">Assignments</h1>
+    <p class="muted">Manage your tasks and deadlines.</p>
+
+
+    <p><a href="../assignments/add/" class="btn">+ Add assignment</a> <a href="../dashboard/">Back to dashboard</a></p>
+
+
+    {% if messages %}
+      {% for message in messages %}
+        <div class="result {{ message.tags }}">{{ message }}</div>
+      {% endfor %}
+    {% endif %}
+
+
+    {% if assignments and assignments|length > 0 %}
+    <ul>
+      {% for a in assignments %}
+      <li>
+        <strong>{{ a.title }}</strong> {% if a.course %}<em>({{ a.course }})</em>{% endif %}
+        <div class="muted">Due: {{ a.deadline|date:"M j, Y, g:i a" }} • Status: {{ a.get_status_display }}</div>
+        <div class="actions">
+          <a href="{{ a.pk }}/edit/">Edit</a> |
+          <form method="POST" action="{{ a.pk }}/delete/" style="display:inline">{% csrf_token %}<button class="btn-link" type="submit">Delete</button></form>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    {% else %}
+    <p class="muted">You haven't added any assignments yet.</p>
+    {% endif %}
+
+
+  </main>
+</body>
+</html>
+
+
